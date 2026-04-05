@@ -1,0 +1,23 @@
+# Environnement virtuel
+venv/
+env/
+.venv/
+
+# Données sensibles et datasets
+/data/raw/*
+/data/processed/*
+!data/.gitkeep
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+
+# Logs et caches
+*.log
+__pycache__/
+*.pyc
+
+# Clés et secrets
+*.key
+*.pem
+.env
