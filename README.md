@@ -23,3 +23,12 @@ source venv/bin/activate
 
 # 3. Installer les dépendances
 pip install -r requirements.txt
+
+***************************************
+
+📷 Résolution : 720p minimum (1280x720)
+🎬 Format : MP4 ou AVI (compatibles OpenCV)
+🚶 Distance : 3-5 mètres de la personne
+🔦 Éclairage : Éviter les contre-jours forts
+🧍 Fond : Si possible, un mur uni ou un couloir simple
+🔄 Stabilité : Pose le téléphone sur un support (pas de main tremblante)
