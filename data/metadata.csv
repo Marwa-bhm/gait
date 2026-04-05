@@ -2,3 +2,6 @@ subject_id,sequence_id,condition,angle,duration_sec,file_path
 Sujet_01,Seq,01,90,TODO,data/raw/Sujet_01/Sujet_01_Seq_01_normal.mp4
 Sujet_01,Seq,02,90,TODO,data/raw/Sujet_01/Sujet_01_Seq_02_fast.mp4
 Sujet_01,Seq,03,90,TODO,data/raw/Sujet_01/Sujet_01_Seq_03_angle45.mp4
+Sujet_02,Seq,01,90,TODO,data/raw/Sujet_02/Sujet_02_Seq_01_normal.mp4
+Sujet_02,Seq,02,90,TODO,data/raw/Sujet_02/Sujet_02_Seq_02_fast.mp4
+Sujet_02,Seq,03,90,TODO,data/raw/Sujet_02/Sujet_02_Seq_03_angle45.mp4
