@@ -9,6 +9,7 @@ import numpy as np
 from pathlib import Path
 from typing import List, Tuple
 
+
 class GaitPreprocessor:
     """Prétraite une vidéo pour extraire silhouettes et générer GEI."""
 
@@ -84,6 +85,10 @@ class GaitPreprocessor:
         """Redimensionne la GEI."""
         return cv2.resize(gei, self.target_size, interpolation=cv2.INTER_AREA)
 
+
+# =============================================================================
+# BLOC DE TEST : S'EXÉCUTE UNIQUEMENT QUAND ON LANCE CE FICHIER DIRECTEMENT
+# =============================================================================
 if __name__ == "__main__":
     import time
     
@@ -93,13 +98,13 @@ if __name__ == "__main__":
     test_video = "data/raw/Sujet_01/Sujet_01_Seq_01_normal.mp4"
     
     if not Path(test_video).exists():
-        print(f"❌ Vidéo non trouvée: {test_video}")
+        print(f"⚠️ Vidéo non trouvée: {test_video}")
         print("💡 Place une vidéo dans ce dossier ou modifie le chemin.")
     else:
         start = time.time()
         
-        # OPTIMISATION: skip_frames=2 → 1 frame sur 2 traitée
-        processor = GaitPreprocessor(target_size=(64, 64), skip_frames=4)
+        # OPTIMISATION: skip_frames=4 → 1 frame sur 4 traitée
+        processor = GaitPreprocessor(target_size=(64, 64), skip_frames=5)
         
         print("📥 Extraction des silhouettes (optimisée)...")
         sils = processor.extract_silhouettes(test_video)
@@ -114,7 +119,7 @@ if __name__ == "__main__":
         elapsed = time.time() - start
         
         print("\n" + "=" * 60)
-        print(f"⏱️  TEMPS TOTAL: {elapsed:.2f} secondes")
+        print(f"⏱️  TEMPS TOTAL: {elapsed:.2f}s")
         print(f"📐 Dimensions GEI: {gei_norm.shape}")
         print("=" * 60)
         
@@ -122,64 +127,20 @@ if __name__ == "__main__":
             print("✅ CONTRAINTE RESPECTÉE: < 2 secondes !")
         else:
             print(f"⚠️  Toujours > 2s")
-            print("💡 Essaye skip_frames=3 ou 4 pour aller plus vite")
+            print("💡 Essaye skip_frames=5 ou 6 pour aller plus vite")
         
-        # Affichage pour validation
+        # Affichage pour validation (UNIQUEMENT dans __main__)
         print("\n🖼️  Affichage des résultats...")
-        print("   - Fenêtre 1: Silhouette exemple")
-        print("   - Fenêtre 2: GEI finale")
-        print("   Appuie sur une touche pour fermer les fenêtres")
-        
         cv2.imshow("Silhouette exemple", sils[len(sils)//2])
+        cv2.imshow("GEI finale", gei_norm)
+        cv2.waitKey(0)
+        cv2.destroyAllWindows()
         
+        # Sauvegarde des images pour vérification
+        output_dir = Path("data/processed")
+        output_dir.mkdir(exist_ok=True)
+        cv2.imwrite(str(output_dir / "test_silhouette.png"), sils[len(sils)//2])
+        cv2.imwrite(str(output_dir / "test_gei.png"), gei_norm)
+        print(f"💾 Images sauvegardées dans: {output_dir}")
         
-        
-        
-        
-cv2.imshow("Silhouette exemple", sils[len(sils)//2])
-cv2.imshow("GEI finale", gei_norm)
-
-#import matplotlib.pyplot as plt
-
-#print("\n📊 Affichage avec Matplotlib (plus lisible)...")
-
-#fig, axes = plt.subplots(1, 2, figsize=(10, 5))
-
-# Silhouette
-#axes[0].imshow(sils[len(sils)//2], cmap='gray')
-#axes[0].set_title("Silhouette Exemple")
-#axes[0].axis('off')
-
-# GEI
-#axes[1].imshow(gei_norm, cmap='gray')
-#axes[1].set_title("GEI Finale (64x64)")
-#axes[1].axis('off')
-
-#plt.tight_layout()
-#plt.show()
-
-cv2.waitKey(0)
-# Ajoute ces lignes AVANT cv2.destroyAllWindows()
-
-# Créer le dossier de sortie
-output_dir = Path("data/processed")
-output_dir.mkdir(exist_ok=True)
-
-# Sauvegarder la silhouette exemple
-silhouette_path = output_dir / "silhouette_example.png"
-cv2.imwrite(str(silhouette_path), sils[len(sils)//2])
-print(f"\n💾 Silhouette sauvegardée : {silhouette_path}")
-
-# Sauvegarder la GEI
-gei_path = output_dir / "gei_finale.png"
-cv2.imwrite(str(gei_path), gei_norm)
-print(f"💾 GEI sauvegardée : {gei_path}")
-
-# Ouvrir automatiquement avec le visualiseur par défaut
-import os
-print("\n️  Ouverture des images...")
-os.startfile(str(silhouette_path))  # Windows
-os.startfile(str(gei_path))
-cv2.destroyAllWindows()
-
-
+        print("\n✅ Test terminé !")
