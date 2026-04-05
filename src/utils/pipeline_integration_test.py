@@ -1,4 +1,5 @@
 # src/utils/pipeline_integration_test.py
+
 """
 Pipeline d'intégration complet : Vidéo → GEI → Vecteur → Matching
 Test fonctionnel sur données réelles (Phase 2.1.4)
@@ -15,6 +16,8 @@ sys.path.append(str(Path(__file__).parent.parent.parent))
 from src.preprocessing.gait_preprocessor import GaitPreprocessor
 from src.models.feature_extractor import FeatureExtractor
 from src.models.matching import GaitMatcher
+
+from src.security.secure_storage import SecureTemplateStorage
 
 
 def run_pipeline(video_path: str, database: dict, threshold: float = 0.75):
@@ -74,6 +77,8 @@ def run_pipeline(video_path: str, database: dict, threshold: float = 0.75):
 
 
 if __name__ == "__main__":
+    
+    
     print("🧪 TEST DU PIPELINE COMPLET (DONNÉES RÉELLES)")
     print("ℹ️  Ce script simule une base avec 1 vidéo par sujet pour la démo.")
     print("💡 Pour un vrai test, remplace 'database_demo' par tes vrais templates.")
@@ -96,3 +101,16 @@ if __name__ == "__main__":
         run_pipeline(test_video, database_demo, threshold=0.75)
         
     print("\n✅ Test pipeline terminé !")
+    
+    print("🔐 Initialisation du stockage sécurisé...")
+storage = SecureTemplateStorage()
+
+# Pour l'enrôlement (simulation)
+# storage.save_template("Sujet_01", vector_exemple)
+
+# Pour l'identification
+database_vectors = {}
+for user_id in storage.list_templates():
+    database_vectors[user_id] = storage.load_template(user_id)
+
+print(f"✅ {len(database_vectors)} templates chargés et déchiffrés en mémoire.")
