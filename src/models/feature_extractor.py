@@ -91,4 +91,4 @@ if __name__ == "__main__":
     extractor.save_template(vector, user_id="Sujet_Test_01")
     
     print("\n✅ Test terminé !")
-    print("💡 Prochaine étape : Comparer deux vecteurs pour voir s'ils correspondent.")
+    #print("💡 Prochaine étape : Comparer deux vecteurs pour voir s'ils correspondent.")
