@@ -57,6 +57,24 @@
 | Vêtements | Non contrôlé dans le dataset maison | Standardiser les conditions de capture |
 | Âge | Groupe homogène (étudiants) | Étendre à plusieurs tranches d'âge |
 
+
+### 2.3.1.4 Intégration de Local Binary Patterns (LBP)
+
+Pour améliorer la robustesse aux variations d'éclairage (bias documenté en Section 2.3.2),
+le système intègre des **Local Binary Patterns (LBP)** en complément des features GEI brutes.
+
+**Justification technique :**
+- **LBP** encode les motifs de texture locale en comparant chaque pixel avec ses voisins
+- **Robustesse** : Invariant aux changements de luminosité globale (Ojala et al., 2002)
+- **Complexité** : O(n) par pixel, compatible avec contrainte "CPU only" (Section 2.3 PDF)
+
+**Implémentation :**
+```python
+# Extrait de src/models/feature_extractor.py
+lbp_image = local_binary_pattern(resized_gei, P=8, R=1, method='uniform')
+lbp_histogram = np.histogram(lbp_image.ravel(), bins=59, density=True)
+feature_vector = np.concatenate([gei_vector, lbp_vector])  # 315D total
+
 ## 2.4 Implémentation Sécurité
 
 ### Chiffrement des Templates (RGPD Art. 32)
