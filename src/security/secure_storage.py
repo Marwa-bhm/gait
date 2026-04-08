@@ -8,8 +8,7 @@ Conforme RGPD Art. 32 et Section 4.3 du cahier des charges.
 import json
 import numpy as np
 from pathlib import Path
-from crypto_manager import AESCryptoManager
-
+from .crypto_manager import AESCryptoManager
 
 class SecureTemplateStorage:
     """
